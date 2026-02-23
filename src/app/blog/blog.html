@@ -1,0 +1,70 @@
+<div class="blog">
+  <header class="blog-header">
+    <h1>Blog de noticias</h1>
+  </header>
+
+  <!-- Zona del formulario -->
+  <section class="formulario-zona">
+    <h2>Nueva publicación</h2>
+    <form (ngSubmit)="agregarNoticia()" #form="ngForm" class="form-noticia">
+      <div class="campo">
+        <label for="titulo">Título</label>
+        <input
+          id="titulo"
+          type="text"
+          name="titulo"
+          [(ngModel)]="nuevoTitulo"
+          placeholder="Título de la noticia"
+        />
+      </div>
+      <div class="campo">
+        <label for="imagen">Imagen (URL)</label>
+        <input
+          id="imagen"
+          type="url"
+          name="imagen"
+          [(ngModel)]="nuevaImagen"
+          placeholder="https://ejemplo.com/imagen.jpg"
+        />
+      </div>
+      <div class="campo">
+        <label for="texto">Texto o cuerpo de la noticia</label>
+        <textarea
+          id="texto"
+          name="texto"
+          [(ngModel)]="nuevoTexto"
+          rows="4"
+          placeholder="Escribe el contenido de la noticia..."
+        ></textarea>
+      </div>
+      <div class="campo">
+        <label for="fecha">Fecha de publicación</label>
+        <input
+          id="fecha"
+          type="date"
+          name="fecha"
+          [(ngModel)]="nuevaFecha"
+        />
+      </div>
+      @if (mensajeError) {
+        <p class="mensaje-error" role="alert">{{ mensajeError }}</p>
+      }
+      <button type="submit" class="btn-publicar">Publicar noticia</button>
+    </form>
+  </section>
+
+  <!-- Zona del listado de noticias -->
+  <section class="listado-zona">
+    <h2>Listado de noticias</h2>
+    <div class="lista-noticias">
+      @for (noticia of noticias; track noticia.titulo + noticia.fecha) {
+        <article class="tarjeta-noticia">
+          <h3>{{ noticia.titulo }}</h3>
+          <img [src]="noticia.imagen" [alt]="noticia.titulo" class="img-noticia" />
+          <p class="cuerpo">{{ noticia.texto }}</p>
+          <time [attr.datetime]="noticia.fecha" class="fecha">{{ noticia.fecha }}</time>
+        </article>
+      }
+    </div>
+  </section>
+</div>
